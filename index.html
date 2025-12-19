@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Штучний інтелект</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b0f1a;
+            color: #ffffff;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(90deg, #0a1f44, #0d47a1);
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+
+        header h1 {
+            font-size: 32px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #dbe9ff;
+            text-align: center;
+        }
+
+        /* ===== BUTTONS ===== */
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: #000;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .buttons button {
+            background: #111827;
+            color: #fff;
+            border: 1px solid #1e88e5;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .buttons button:hover,
+        .buttons button.active {
+            background: #1e88e5;
+        }
+
+        /* ===== INFO BLOCKS ===== */
+        .info {
+            max-width: 1000px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #111827;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(30,136,229,0.25);
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: #64b5f6;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #1e88e5;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .card a:hover {
+            background: #1565c0;
+        }
+
+        /* ===== CONTENT ===== */
+        .content {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #111827;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .topic {
+            display: none;
+        }
+
+        .topic.active {
+            display: block;
+        }
+
+        h2 {
+            color: #64b5f6;
+            margin-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #000;
+            color: #b0bec5;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="logo">
+        <img src="https://i.postimg.cc/6pbYDk9q/AI-logo.png" alt="AI Logo">
+    </div>
+    <div>
+        <h1>Штучний інтелект</h1>
+        <p>Технологія майбутнього</p>
+    </div>
+</header>
+
+<!-- ===== BUTTONS ===== -->
+<div class="buttons">
+    <button class="active" onclick="showTopic('t1', this)">Що таке ШІ</button>
+    <button onclick="showTopic('t2', this)">Застосування ШІ</button>
+    <button onclick="showTopic('t3', this)">ШІ в медицині</button>
+    <button onclick="showTopic('t4', this)">ШІ в іграх</button>
+    <button onclick="showTopic('t5', this)">ШІ в освіті</button>
+    <button onclick="showTopic('t6', this)">Майбутнє ШІ</button>
+</div>
+
+<!-- ===== THREE BLOCKS ===== -->
+<div class="info">
+
+    <!-- 1 BLOCK: IMAGE -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995" alt="AI Image">
+    </div>
+
+    <!-- 2 BLOCK: DESCRIPTION -->
+    <div class="card">
+        <h3>Коротко про ШІ</h3>
+        <p>
+            Штучний інтелект — це технологія, яка дозволяє комп’ютерам мислити та навчатися.
+            Він аналізує великі обсяги даних і приймає рішення.
+            ШІ активно змінює сучасний світ і наше майбутнє.
+        </p>
+    </div>
+
+    <!-- 3 BLOCK: BUTTON -->
+    <div class="card">
+        <h3>Дізнатися більше</h3>
+        <p>Переглянь відео про штучний інтелект</p>
+        <a href="https://www.youtube.com/watch?v=qp5mcsh1lao" target="_blank">
+            Перейти до відео
+        </a>
+    </div>
+
+</div>
+
+<!-- ===== CONTENT ===== -->
+<div class="content">
+    <div id="t1" class="topic active">
+        <h2>Що таке ШІ</h2>
+        <p>ШІ — це системи, здатні імітувати людський інтелект.</p>
+    </div>
+
+    <div id="t2" class="topic">
+        <h2>Застосування ШІ</h2>
+        <p>ШІ використовується у фінансах, транспорті, медицині та технологіях.</p>
+    </div>
+
+    <div id="t3" class="topic">
+        <h2>ШІ в медицині</h2>
+        <p>ШІ допомагає лікарям швидше та точніше ставити діагнози.</p>
+    </div>
+
+    <div id="t4" class="topic">
+        <h2>ШІ в іграх</h2>
+        <p>ШІ створює розумних персонажів та динамічний ігровий процес.</p>
+    </div>
+
+    <div id="t5" class="topic">
+        <h2>ШІ в освіті</h2>
+        <p>ШІ персоналізує навчання для кожного учня.</p>
+    </div>
+
+    <div id="t6" class="topic">
+        <h2>Майбутнє ШІ</h2>
+        <p>Розумні міста, роботи та автономні системи — це майбутнє ШІ.</p>
+    </div>
+</div>
+
+<footer>
+    © 2025 | Штучний інтелект
+</footer>
+
+<script>
+    function showTopic(id, btn) {
+        document.querySelectorAll('.topic').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.buttons button').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
